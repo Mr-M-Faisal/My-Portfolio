@@ -38,7 +38,9 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error instanceof Error ? error : new Error(String(error)), { boundary: "tanstack_root_error_component" });
+    reportLovableError(error instanceof Error ? error : new Error(String(error)), {
+      boundary: "tanstack_root_error_component",
+    });
   }, [error]);
 
   return (
@@ -77,20 +79,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Muhammad Faisal — Full-Stack Cloud Developer" },
-      { name: "description", content: "Portfolio of Muhammad Faisal, Software Engineering student and full-stack cloud developer building scalable apps with Next.js, Node.js and AWS." },
       { name: "author", content: "Muhammad Faisal" },
       { property: "og:site_name", content: "Muhammad Faisal" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap",
-      },
+      ...["dmsans", "spacegrotesk", "jetbrainsmono"].map((font) => ({
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: `/fonts/${font}.woff2`,
+        crossOrigin: "anonymous" as const,
+      })),
       {
         rel: "stylesheet",
         href: appCss,

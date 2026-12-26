@@ -1,16 +1,20 @@
+import { ProjectStats } from "./Projects";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export function About() {
   return (
     <section id="about" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="01 — About" title="A developer with a cloud-first mindset" />
+        <SectionHeading eyebrow="02 / About" title="About me" />
         <div className="grid items-center gap-10 md:grid-cols-[auto_1fr]">
           <Reveal>
             <div className="group relative mx-auto w-fit">
               <div className="animate-spin-slow absolute -inset-1.5 rounded-full bg-[conic-gradient(from_0deg,var(--color-primary),var(--color-accent),transparent_70%)] opacity-80 blur-[2px]" />
               <img
-                src="/faisal.png"
+                src="/portrait.webp"
+                srcSet="/portrait-520.webp 520w, /portrait-780.webp 780w, /portrait.webp 1254w"
+                sizes="(max-width: 639px) 144px, 176px"
+                decoding="async"
                 alt="Portrait of Muhammad Faisal"
                 loading="lazy"
                 className="relative h-36 w-36 rounded-full object-cover ring-4 ring-background transition-transform duration-500 group-hover:scale-105 sm:h-44 sm:w-44"
@@ -20,26 +24,21 @@ export function About() {
           <Reveal delay={0.12}>
             <div className="glass-card rounded-2xl p-7">
               <p className="text-lg leading-relaxed text-muted-foreground">
-                I am a Software Engineering student at NUML Faisalabad specializing in Full-Stack
-                Web Development and Cloud Computing. I enjoy building real-time applications, clean
-                user interfaces, and scalable backend services. My primary focus is working with
-                 modern web stacks and AWS cloud tools. I'm currently deepening my skills in DevOps:
-                 containers, CI/CD pipelines, and infrastructure as code, to ship and run applications
-                 reliably on the cloud.
+                I'm Muhammad Faisal. For our final year project, my team built Smart Safar so
+                passengers in Faisalabad can see where their bus is. I worked on cloud deployment
+                and learned how much the app depends on timely GPS updates.
               </p>
-               <div className="mt-6 grid grid-cols-2 gap-4 border-t border-border/70 pt-6 text-center sm:grid-cols-4">
-                {[
-                  { k: "3+", v: "Major Projects" },
-                  { k: "6+", v: "AWS Services" },
-                  { k: "6", v: "Languages" },
-                    { k: "1", v: "DevOps Projects In Progress" },
-                ].map((s) => (
-                  <div key={s.v}>
-                    <p className="font-display text-2xl font-bold text-accent">{s.k}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">{s.v}</p>
-                  </div>
-                ))}
-              </div>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                In CloudPulse, I explore what happens after deployment. I like tracing a slow
+                request from the browser to the API and checking what the server was doing at the
+                time.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                Between testing APIs and working on RescueGrid, an ambulance dispatch simulation,
+                I'm learning more about Linux administration, automated deployments and
+                infrastructure as code.
+              </p>
+              <ProjectStats />
             </div>
           </Reveal>
         </div>

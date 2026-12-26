@@ -1,7 +1,17 @@
 import { motion } from "motion/react";
 import { ArrowDown, Download, Sparkles } from "lucide-react";
 
-const stack = ["Next.js", "React", "Node.js", "AWS", "MongoDB", "Socket.IO", "Docker", "GitHub Actions"];
+const stack = [
+  "Next.js",
+  "React",
+  "JavaScript",
+  "Node.js",
+  "AWS",
+  "MongoDB",
+  "Docker",
+  "CI/CD",
+  "Socket.IO",
+];
 
 export function Hero() {
   return (
@@ -38,7 +48,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 font-mono text-sm tracking-wide text-accent sm:text-base"
           >
-            Software Engineering Student &amp; Cloud / DevOps Learner
+            Full-Stack Developer | AWS Cloud &amp; DevOps
           </motion.p>
 
           <motion.p
@@ -47,7 +57,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 max-w-xl text-lg text-muted-foreground"
           >
-            Building scalable web applications with Next.js, Node.js, and AWS, and learning to automate everything with Docker, CI/CD, and Infrastructure as Code.
+            I'm a Software Engineering student at NUML Faisalabad. I build real-time web apps and
+            deploy them on AWS, from the interfaces people use to the APIs and monitoring behind
+            them.
           </motion.p>
 
           <motion.div
@@ -106,7 +118,11 @@ export function Hero() {
             className="relative overflow-hidden rounded-full border border-border/60 bg-card/40 backdrop-blur-sm"
           >
             <img
-              src="/faisal.png"
+              src="/portrait.webp"
+              srcSet="/portrait-520.webp 520w, /portrait-780.webp 780w, /portrait.webp 1254w"
+              sizes="(max-width: 639px) 260px, (max-width: 767px) 300px, (max-width: 1199px) 43vw, 504px"
+              decoding="async"
+              fetchPriority="low"
               alt="Portrait of Muhammad Faisal, software engineering student and full-stack cloud developer"
               className="aspect-square w-full object-cover"
               width={640}

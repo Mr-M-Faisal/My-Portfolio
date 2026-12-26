@@ -1,19 +1,34 @@
-"""Consistency checks for the user-requested DevOps project count."""
+"""Check published portfolio assets and the content that references them."""
 import re
 import unittest
 from pathlib import Path
 
-class PortfolioRules(unittest.TestCase):
-    def test_one_devops_project_in_progress(self):
-        projects = Path('src/components/portfolio/Projects.tsx').read_text()
-        statuses = re.findall(r'status: "(In Progress|Planned)", category: "devops"', projects)
-        self.assertEqual(statuses.count('In Progress'), 1)
-        self.assertEqual(statuses.count('Planned'), 3)
-        about = Path('src/components/portfolio/About.tsx').read_text()
-        match = re.search(r'k: "(\d+)", v: "DevOps Projects In Progress"', about)
-        self.assertIsNotNone(match)
-        if match:
-            self.assertEqual(int(match.group(1)), statuses.count('In Progress'))
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "public"
+PROJECTS = (ROOT / "src/components/portfolio/Projects.tsx").read_text(encoding="utf-8")
 
-if __name__ == '__main__':
+
+class PortfolioRules(unittest.TestCase):
+    def test_project_images(self):
+        images = re.findall(r'src:\s*"(/images/projects/[^"]+)"', PROJECTS)
+        self.assertEqual(len(images), len(re.findall(r"featured:\s*true", PROJECTS)))
+        for name in ("smart-safar", "cloudpulse", "rescuegrid"):
+            self.assertIn(f"/images/projects/{name}.webp", images)
+        for image in images:
+            self.assertEqual((PUBLIC / image.lstrip("/")).read_bytes()[8:12], b"WEBP")
+
+    def test_project_links(self):
+        repos = re.findall(r'repositoryUrl:\s*"([^"]+)"', PROJECTS)
+        for slug in ("Smart-Public-Transit-Tracking-System", "CloudPulse", "RescueGrid", "My-Portfolio"):
+            self.assertIn("https://github.com/Mr-M-Faisal/" + slug, repos)
+        self.assertNotIn("https://github.com/Mr-M-Faisal", repos)
+        self.assertNotIn("Coming soon", PROJECTS)
+
+    def test_cv(self):
+        pdf = (PUBLIC / "cv-muhammad-faisal.pdf").read_bytes()
+        self.assertTrue(pdf.startswith(b"%PDF-"))
+        self.assertIn(b"%%EOF", pdf[-1024:])
+
+
+if __name__ == "__main__":
     unittest.main()

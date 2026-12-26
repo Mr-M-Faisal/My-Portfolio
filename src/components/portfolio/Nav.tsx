@@ -3,10 +3,10 @@ import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#learning", label: "Learning" },
   { href: "#projects", label: "Projects" },
-  { href: "#log", label: "Log" },
+  { href: "#skills", label: "Skills" },
+  { href: "#cloud", label: "Cloud" },
+  { href: "#learning", label: "Roadmap" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
@@ -29,16 +29,24 @@ export function Nav() {
     const sections = links
       .map((l) => document.querySelector<HTMLElement>(l.href))
       .filter((el): el is HTMLElement => el !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
-        });
-      },
-      { rootMargin: "-35% 0px -60% 0px" },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+    const updateActive = () => {
+      const atEnd =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = sections
+        .filter(
+          (section) =>
+            section.getBoundingClientRect().top <= Math.max(144, window.innerHeight * 0.35),
+        )
+        .pop();
+      setActive(atEnd ? "#contact" : current ? "#" + current.id : "");
+    };
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, []);
 
   // Escape to close + lock background scroll while the menu is open
@@ -121,7 +129,8 @@ export function Nav() {
         {/* Mobile / tablet menu */}
         <div
           id="mobile-menu"
-          className={`absolute inset-x-0 top-full mt-2 origin-top rounded-3xl border border-border/70 bg-background/90 p-3 shadow-[var(--shadow-card)] backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          inert={!open}
+          className={`absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto mt-2 origin-top rounded-3xl border border-border/70 bg-background/90 p-3 shadow-[var(--shadow-card)] backdrop-blur-xl transition-all duration-300 lg:hidden ${
             open
               ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
               : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Background } from "@/components/portfolio/Background";
 import { Nav } from "@/components/portfolio/Nav";
@@ -10,30 +11,47 @@ import { LearningLog } from "@/components/portfolio/LearningLog";
 import { Education } from "@/components/portfolio/Education";
 import { Contact } from "@/components/portfolio/Contact";
 
+const title = "Muhammad Faisal | Full-Stack Developer & AWS Cloud";
+const description =
+  "Explore Muhammad Faisal's software engineering portfolio, featuring real-time web applications, AWS deployments, infrastructure monitoring and DevOps projects.";
+const url = "https://main.d2k5cz6lsvlz9o.amplifyapp.com/";
+const image = url + "og-image.png";
+const alt = "Muhammad Faisal, full-stack cloud developer";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Muhammad Faisal — Full-Stack Cloud Developer" },
-      {
-        name: "description",
-        content:
-          "Portfolio of Muhammad Faisal, Software Engineering student and full-stack cloud developer building scalable apps with Next.js, Node.js and AWS.",
-      },
-      { property: "og:title", content: "Muhammad Faisal — Full-Stack Cloud Developer" },
-      {
-        property: "og:description",
-        content:
-          "Real-time apps, clean interfaces and AWS cloud infrastructure. Explore projects, skills and contact details.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://main.d2k5cz6lsvlz9o.amplifyapp.com/og-image.png" },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: url },
+      { property: "og:image", content: image },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { name: "twitter:image", content: "https://main.d2k5cz6lsvlz9o.amplifyapp.com/og-image.png" },
-      { property: "og:url", content: "https://main.d2k5cz6lsvlz9o.amplifyapp.com/" },
+      { property: "og:image:alt", content: alt },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: image },
+      { name: "twitter:image:alt", content: alt },
     ],
-    links: [{ rel: "canonical", href: "https://main.d2k5cz6lsvlz9o.amplifyapp.com/" }],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Muhammad Faisal",
+          url,
+          image: url + "faisal.png",
+          sameAs: [
+            "https://github.com/Mr-M-Faisal",
+            "https://www.linkedin.com/in/muhammad-faisal-715080338/",
+          ],
+        }),
+      },
+    ],
   }),
   component: Index,
 });
@@ -44,13 +62,22 @@ function Index() {
       <Background />
       <Nav />
       <Hero />
-      <About />
-      <Skills />
-       <Learning />
-      <Projects />
-       <LearningLog />
-      <Education />
-      <Contact />
+      {/* Separate hydration boundaries let the hero become interactive before lower sections. */}
+      <Suspense fallback={null}>
+        <About />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Projects />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Skills />
+        <LearningLog />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Learning />
+        <Education />
+        <Contact />
+      </Suspense>
     </main>
   );
 }
