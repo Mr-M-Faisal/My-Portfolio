@@ -6,7 +6,6 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { ArrowUpRight, Github } from "lucide-react";
-import { useState } from "react";
 import { Reveal, SectionHeading } from "./Reveal";
 
 interface Project {
@@ -267,37 +266,6 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
   );
 }
 
-function GithubActivity() {
-  const [failed, setFailed] = useState(false);
-  return (
-    <Reveal className="mt-12">
-      <a
-        href="https://github.com/Mr-M-Faisal"
-        target="_blank"
-        rel="noreferrer"
-        className="glass-card block rounded-lg p-6"
-      >
-        <div className="flex items-center gap-2 text-lg font-semibold">
-          <Github className="h-5 w-5 text-accent" /> GitHub Activity{" "}
-          <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground" />
-        </div>
-        {!failed && (
-          <div className="mt-5 overflow-x-auto">
-            <img
-              src="https://ghchart.rshah.org/Mr-M-Faisal"
-              alt="Muhammad Faisal's GitHub contribution graph"
-              loading="lazy"
-              onError={() => setFailed(true)}
-              className="max-w-full"
-            />
-          </div>
-        )}
-        {failed && <p className="mt-3 text-sm text-muted-foreground">View activity on GitHub</p>}
-      </a>
-    </Reveal>
-  );
-}
-
 export function Projects() {
   return (
     <section id="projects" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
@@ -316,7 +284,6 @@ export function Projects() {
               <ProjectCard key={p.id} p={p} i={i} />
             ))}
         </div>
-        <GithubActivity />
       </div>
     </section>
   );
