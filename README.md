@@ -1,135 +1,52 @@
-<div align="center">
+# Muhammad Faisal | Developer portfolio
 
-# Muhammad Faisal — Developer Portfolio
+[Visit my portfolio on AWS Amplify](https://main.d2k5cz6lsvlz9o.amplifyapp.com/)
 
-**Software Engineering Student · Full-Stack & Cloud Developer**
+I'm studying Software Engineering at NUML Faisalabad. I build real-time web applications, test their APIs and work on AWS deployments. This site brings together my projects and practical notes on running them.
 
-Building modern, scalable web applications with Next.js, Node.js, and AWS Cloud.
+## Featured projects
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TanStack Start](https://img.shields.io/badge/TanStack_Start-SSR-FF4154)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+- [Smart Safar](https://github.com/Mr-M-Faisal/Smart-Public-Transit-Tracking-System) is our final year project for tracking public buses in Faisalabad. I'm the team's cloud engineer. [Open the transit app](https://main.d1h2a231vh6m10.amplifyapp.com/)
+- [CloudPulse](https://github.com/Mr-M-Faisal/CloudPulse) combines Linux metrics with website and API checks. [Open the public site](https://cloud-pulse-beta.vercel.app/). Dashboard access requires sign-in.
+- [RescueGrid](https://github.com/Mr-M-Faisal/RescueGrid) is an academic simulation for comparing ambulance dispatch decisions using fictional incidents.
 
-</div>
+## How the site works
 
----
+The homepage moves from the introduction and About section to featured and other projects, technical skills, cloud and DevOps experience, a learning roadmap, education and contact links.
 
-## About
+React 19 and TypeScript run on TanStack Start and TanStack Router. Vite builds the site. Tailwind CSS 4, Motion and Lucide provide the visual system. Project details use the existing shadcn/ui dialog built on Radix.
 
-This is my personal portfolio website. I'm a Software Engineering (BSSE) student at **NUML University, Faisalabad Campus**, focused on **Full-Stack Web Development** and **Cloud Computing (AWS)**. I'm also learning Android development and always exploring new ideas.
+## Local development
 
-The site presents my skills, projects, education, and my public **DevOps learning journey**, with honest statuses (Completed / In Progress / Planned) instead of inflated claims.
+Use Node.js 24 and Bun with the committed lockfile.
 
-🔗 **Live Demo:** _add your deployed link here_
-
-## Sections
-
-| Section | What it shows |
-|---------|---------------|
-| **Hero** | Name, role, tagline, "View My Work" and "Download CV" buttons |
-| **About** | Short bio and focus areas |
-| **Skills** | Tech badges grouped by category (no percentage bars) |
-| **Learning** | DevOps roadmap: Linux, Git, Docker, CI/CD, Terraform, Kubernetes, Monitoring |
-| **Projects** | Featured projects plus DevOps projects, with live GitHub activity graph |
-| **Learning Log** | Short public notes from my learning journey |
-| **Education** | BSSE at NUML Faisalabad |
-| **Contact** | Email button and GitHub / LinkedIn links |
-
-## Featured Projects
-
-1. **Smart Public Transit Tracking System (FYP)** – Cloud-native Progressive Web App for real-time transit tracking. _Next.js, React, Node.js, Socket.IO, MongoDB Atlas, AWS_
-2. **Internet Speed Test Tool** – Desktop & CLI app measuring ping, speed, and ISP details. _Java, C++, Networking Protocols_
-3. **Full-Stack E-Commerce Interface** – Responsive web app with database integration and backend Web APIs. _React.js, C#, ADO.NET, SQL Server, REST API_
-
-**DevOps projects in progress / planned:** Dockerized full-stack app, CI/CD with GitHub Actions, Infrastructure as Code with Terraform on AWS, and a Prometheus/Grafana monitoring dashboard.
-
-## Tech Stack
-
-- **Framework:** TanStack Start + TanStack Router (SSR) on React 19
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS 4, shadcn/ui (Radix UI), `tw-animate-css`
-- **Animation:** Motion
-- **Icons:** Lucide React
-- **Forms/Validation:** React Hook Form, Zod
-- **Tooling:** Vite, ESLint, Prettier, Bun/npm
-
-## Project Structure
-
-```
-My-Portfolio/
-├── public/                  # favicon, robots.txt, profile image
-├── src/
-│   ├── components/
-│   │   ├── portfolio/       # Hero, About, Skills, Learning, Projects,
-│   │   │                    # LearningLog, Education, Contact, Nav, Background
-│   │   └── ui/              # shadcn/ui components
-│   ├── routes/              # File-based routes (index.tsx, __root.tsx)
-│   ├── hooks/
-│   ├── lib/
-│   └── styles.css
-├── vite.config.ts
-└── package.json
-```
-
-## Getting Started
-
-**Prerequisites:** Node.js 20+ (or Bun)
-
-```bash
-# 1. Clone the repository
+```sh
 git clone https://github.com/Mr-M-Faisal/My-Portfolio.git
 cd My-Portfolio
-
-# 2. Install dependencies
-npm install        # or: bun install
-
-# 3. Start the dev server
-npm run dev
-
-# 4. Build for production
-npm run build
-npm run preview
+bun install --frozen-lockfile
+bun run dev
 ```
 
-### Scripts
+Use the URL printed by Vite. Run the checks and production build from the repository root.
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format code with Prettier |
+```sh
+bun run lint
+bun run tsc --noEmit
+python -B tests/test_portfolio_rules.py
+bun run build
+bun run preview
+```
 
-## Customizing
+The preview command serves the generated Nitro worker and public files on localhost using Bun. The content checks use Python 3 and its standard library. Use `bun run format` to format the repository.
 
-- **Projects:** edit the `projects` array in `src/components/portfolio/Projects.tsx` (add `liveUrl` / `repoUrl`).
-- **Roadmap:** edit `src/components/portfolio/Learning.tsx`.
-- **Learning notes:** edit `src/components/portfolio/LearningLog.tsx`.
-- **Profile image:** replace `public/faisal.png`.
+## Editing and hosting
 
-## Roadmap
-
-- [x] Responsive layout for mobile, tablet, and desktop
-- [x] DevOps learning roadmap and learning log
-- [x] GitHub activity graph
-- [ ] Add live demo and repo links for each project
-- [ ] Publish real learning-log entries
-- [ ] Add Android development projects
-- [ ] Deploy CI/CD pipeline for this site
+- `src/routes/index.tsx` controls section order, metadata and structured data.
+- `src/components/portfolio/` contains the section components. Edit the arrays in Projects, Skills, LearningLog and Learning to update the content.
+- `src/components/ui/` contains the shared controls. The card effects and theme live in `src/styles.css`.
+- `public/` contains the portrait, CV, sharing image, icons, sitemap and robots file. Add 16:9 WebP previews under `public/images/projects/`.
+- `vite.config.ts` configures the TanStack Start server entry. AWS Amplify hosts the public site. Keep the existing hosting settings and check the server-rendered homepage, assets and CV on a preview before releasing a new revision.
 
 ## Contact
 
-- 📧 Email: [mfaisalking68@gmail.com](mailto:mfaisalking68@gmail.com)
-- 💼 LinkedIn: [Muhammad Faisal](https://www.linkedin.com/in/muhammad-faisal-715080338/)
-- 🐙 GitHub: [@Mr-M-Faisal](https://github.com/Mr-M-Faisal)
-
----
-
-<div align="center">
-
-© 2026 Muhammad Faisal. All rights reserved.
-
-</div>
+[Email](mailto:mfaisalking68@gmail.com) · [GitHub](https://github.com/Mr-M-Faisal) · [LinkedIn](https://www.linkedin.com/in/muhammad-faisal-715080338/)

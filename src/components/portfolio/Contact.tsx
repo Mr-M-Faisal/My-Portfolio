@@ -5,7 +5,7 @@ export function Contact() {
   return (
     <section id="contact" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="07 — Contact" title="Let's build something together" />
+        <SectionHeading eyebrow="08 / Contact" title="Let's build something together" />
         <Reveal>
           <div className="glass-card relative overflow-hidden rounded-3xl p-8 text-center sm:p-14">
             <div className="absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-primary/30 blur-[90px]" />
@@ -18,7 +18,7 @@ export function Contact() {
             >
               <Mail className="h-4 w-4 shrink-0" />
               <span className="sm:hidden">Send Mail</span>
-              <span className="hidden break-all sm:inline">Send Mail: mfaisalking68@gmail.com</span>
+              <span className="hidden break-all sm:inline">mfaisalking68@gmail.com</span>
             </a>
             <div className="relative mt-8 flex justify-center gap-3">
               {[
@@ -48,7 +48,7 @@ export function Contact() {
         className="mx-auto mt-20 max-w-5xl border-t border-border/70 pt-8 text-center text-sm text-muted-foreground"
         style={{ paddingBottom: "max(2rem, env(safe-area-inset-bottom))" }}
       >
-        © 2026 Muhammad Faisal. All rights reserved.
+        © {new Date().getFullYear()} Muhammad Faisal. All rights reserved.
       </footer>
     </section>
   );

@@ -5,7 +5,7 @@ export function Education() {
   return (
     <section id="education" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="06 — Education" title="Academic background" />
+        <SectionHeading eyebrow="07 / Education" title="Academic background" />
         <Reveal>
           <div className="glass-card rounded-2xl p-7 sm:p-9">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
@@ -17,17 +17,17 @@ export function Education() {
                   Bachelor of Science in Software Engineering (BSSE)
                 </h3>
                 <p className="mt-2 text-muted-foreground">
-                  National University of Modern Languages (NUML), Faisalabad Campus
+                  National University of Modern Languages (NUML), Faisalabad Campus, Pakistan
                 </p>
                 <p className="mt-6 font-mono text-xs tracking-[0.2em] text-primary uppercase">
-                  Core Focus
+                  In progress · Core focus
                 </p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {[
                     "Cloud Computing (AWS Infrastructure)",
                     "Software Engineering",
                     "Web Development",
-                     "DevOps & CI/CD",
+                    "DevOps & CI/CD",
                   ].map((c) => (
                     <li key={c} className="chip">
                       {c}
