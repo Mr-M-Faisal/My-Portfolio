@@ -1,5 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { ArrowDown, Download, Sparkles } from "lucide-react";
+import { ArrowRight, Download, Sparkles } from "lucide-react";
 
 const stack = [
   "Next.js",
@@ -68,13 +69,13 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
             className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
           >
-            <a
-              href="#projects"
+            <Link
+              to="/projects"
               className="group relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elegant)] transition-transform duration-300 hover:scale-[1.04]"
             >
               View My Work
-              <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </a>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
             <a
               href="/cv-muhammad-faisal.pdf"
               download
@@ -105,30 +106,24 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-[260px] sm:max-w-[300px] md:max-w-none"
         >
-          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--color-primary)_35%,transparent),transparent_70%)] blur-2xl" />
-          <motion.div
+          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--color-primary)_35%,transparent),transparent_70%)]" />
+          <div
             aria-hidden
-            className="absolute -inset-2 rounded-full bg-[conic-gradient(from_0deg,var(--color-primary),var(--color-accent),transparent,var(--color-primary))] opacity-50 blur-[2px]"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+            className="portrait-ring absolute -inset-2 rounded-full bg-[conic-gradient(from_0deg,var(--color-primary),var(--color-accent),transparent,var(--color-primary))] opacity-50 blur-[2px]"
           />
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="relative overflow-hidden rounded-full border border-border/60 bg-card/40 backdrop-blur-sm"
-          >
+          <div className="portrait-float relative overflow-hidden rounded-full border border-border/60 bg-card/40">
             <img
               src="/portrait.webp"
               srcSet="/portrait-520.webp 520w, /portrait-780.webp 780w, /portrait.webp 1254w"
               sizes="(max-width: 639px) 260px, (max-width: 767px) 300px, (max-width: 1199px) 43vw, 504px"
               decoding="async"
-              fetchPriority="low"
+              fetchPriority="high"
               alt="Portrait of Muhammad Faisal, software engineering student and full-stack cloud developer"
               className="aspect-square w-full object-cover"
               width={640}
               height={640}
             />
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { Cloud, Code2, Database, Layers, Wrench, Server, Container } from "lucide-react";
-import { Reveal, SectionHeading } from "./Reveal";
+import { Reveal } from "./Reveal";
 
 const groups = [
   {
@@ -42,9 +42,9 @@ const groups = [
 
 export function Skills() {
   return (
-    <section id="skills" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section id="skills">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="04 / Skills" title="Technical skills" />
+        <h2 className="mb-6 text-2xl font-semibold">Technical skills</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           {groups.map((g, i) => (
             <Reveal

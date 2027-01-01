@@ -3,9 +3,9 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 export function Contact() {
   return (
-    <section id="contact" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section id="contact" className="px-4 pt-32 pb-16 sm:px-6 sm:pt-36 sm:pb-20">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="08 / Contact" title="Let's build something together" />
+        <SectionHeading page eyebrow="06 / Contact" title="Let's build something together" />
         <Reveal>
           <div className="glass-card relative overflow-hidden rounded-3xl p-8 text-center sm:p-14">
             <div className="absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-primary/30 blur-[90px]" />
@@ -44,12 +44,6 @@ export function Contact() {
           </div>
         </Reveal>
       </div>
-      <footer
-        className="mx-auto mt-20 max-w-5xl border-t border-border/70 pt-8 text-center text-sm text-muted-foreground"
-        style={{ paddingBottom: "max(2rem, env(safe-area-inset-bottom))" }}
-      >
-        © {new Date().getFullYear()} Muhammad Faisal. All rights reserved.
-      </footer>
     </section>
   );
 }

@@ -9,6 +9,26 @@ PROJECTS = (ROOT / "src/components/portfolio/Projects.tsx").read_text(encoding="
 
 
 class PortfolioRules(unittest.TestCase):
+    def test_certificate_assets(self):
+        section = (ROOT / "src/components/portfolio/Certificates.tsx").read_text(encoding="utf-8")
+        files = re.findall(r'file:\s*"([^"]+)"', section)
+        self.assertTrue({"decode-lab", "cyber-workshop"}.issubset(files))
+        for name in files:
+            base = PUBLIC / "certificates" / name
+            self.assertTrue(base.with_suffix(".png").read_bytes().startswith(b"\x89PNG"))
+            self.assertTrue(base.with_suffix(".pdf").read_bytes().startswith(b"%PDF-"))
+
+    def test_academic_navigation(self):
+        components = ROOT / "src/components/portfolio"
+        nav = (components / "Nav.tsx").read_text(encoding="utf-8")
+        routes = ROOT / "src/routes"
+        for name in ("Certificates", "Research"):
+            section = (components / f"{name}.tsx").read_text(encoding="utf-8")
+            self.assertIn(f'id="{name.lower()}"', section)
+            self.assertIn(f'href: "/{name.lower()}"', nav)
+            route = (routes / f"{name.lower()}.tsx").read_text(encoding="utf-8")
+            self.assertIn(f'createFileRoute("/{name.lower()}")', route)
+
     def test_project_images(self):
         images = re.findall(r'src:\s*"(/images/projects/[^"]+)"', PROJECTS)
         self.assertEqual(len(images), len(re.findall(r"featured:\s*true", PROJECTS)))

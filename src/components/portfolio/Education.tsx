@@ -1,11 +1,11 @@
 import { GraduationCap } from "lucide-react";
-import { Reveal, SectionHeading } from "./Reveal";
+import { Reveal } from "./Reveal";
 
 export function Education() {
   return (
-    <section id="education" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section id="education">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="07 / Education" title="Academic background" />
+        <h2 className="mb-6 text-2xl font-semibold">Academic background</h2>
         <Reveal>
           <div className="glass-card rounded-2xl p-7 sm:p-9">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-start">

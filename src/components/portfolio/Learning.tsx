@@ -8,7 +8,7 @@ import {
   Terminal,
   Workflow,
 } from "lucide-react";
-import { Reveal, SectionHeading } from "./Reveal";
+import { Reveal } from "./Reveal";
 
 const roadmap = [
   {
@@ -71,9 +71,9 @@ export function Learning() {
   const handsOn = roadmap.filter((step) => step.status === "Hands-on").length;
 
   return (
-    <section id="learning" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section id="learning">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="06 / Learning" title="My DevOps roadmap" />
+        <h2 className="mb-6 text-2xl font-semibold">My DevOps roadmap</h2>
         <p className="mb-6 font-mono text-sm text-accent">
           {handsOn} of {roadmap.length} topics with hands-on experience
         </p>

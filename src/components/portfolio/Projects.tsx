@@ -128,20 +128,8 @@ const projects: Project[] = [
 ];
 
 const featured = projects.filter((p) => p.featured);
-export function ProjectStats() {
-  return (
-    <div className="mt-6 grid grid-cols-2 gap-4 border-t border-border/70 pt-6 text-center">
-      {[
-        { k: featured.length, v: "Featured Projects" },
-        { k: projects.length, v: "Software Projects" },
-      ].map((s) => (
-        <div key={s.v}>
-          <p className="font-display text-2xl font-bold text-accent">{s.k}</p>
-          <p className="mt-1 text-xs text-muted-foreground">{s.v}</p>
-        </div>
-      ))}
-    </div>
-  );
+export function ProjectCount() {
+  return projects.length;
 }
 
 function ProjectLinks({ p }: { p: Project }) {
@@ -178,6 +166,7 @@ function Preview({ p }: { p: Project }) {
       {...p.screenshot}
       width={1280}
       height={720}
+      decoding="async"
       loading="lazy"
       className="aspect-video w-full rounded-lg border border-border object-cover"
     />
@@ -249,9 +238,9 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
           )}
         </div>
         <Preview p={p} />
-        <h3 className="mt-3 text-xl font-semibold transition-colors duration-300 group-hover:text-accent">
+        <h2 className="mt-3 text-xl font-semibold transition-colors duration-300 group-hover:text-accent">
           {p.title}
-        </h3>
+        </h2>
         {p.subtitle && <p className="mt-1 text-sm font-medium lg:min-h-10">{p.subtitle}</p>}
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
         <div className="mt-5">
@@ -268,9 +257,9 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
+    <section id="projects" className="px-4 pt-32 pb-16 sm:px-6 sm:pt-36 sm:pb-20">
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow="03 / Projects" title="Featured Projects" />
+        <SectionHeading page eyebrow="03 / Projects" title="Featured Projects" />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((p, i) => (
             <ProjectCard key={p.id} p={p} i={i} />
@@ -286,5 +275,20 @@ export function Projects() {
         </div>
       </div>
     </section>
+  );
+}
+
+export function FeaturedWork() {
+  return (
+    <div className="grid gap-5 sm:grid-cols-3">
+      {featured.map((p) => (
+        <article key={p.id} className="glass-card flex flex-col rounded-2xl p-4">
+          <Preview p={p} />
+          <h3 className="mt-4 text-xl font-semibold">{p.title}</h3>
+          <p className="mt-1 mb-3 flex-1 text-sm text-muted-foreground">{p.subtitle}</p>
+          <ProjectDetails p={p} />
+        </article>
+      ))}
+    </div>
   );
 }

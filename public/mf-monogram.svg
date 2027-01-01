@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 44" fill="none">
+  <title>Muhammad Faisal</title>
+  <defs>
+    <linearGradient id="gold" x1="47" y1="4" x2="66" y2="36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe2a5"/><stop offset="1" stop-color="#ffab32"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(9 5) skewX(-12)">
+    <path fill="#fff4e5" d="M0 34V0h8l11 16L30 0h8v34h-8V13L19 29 8 13v21Z"/>
+    <path fill="url(#gold)" d="M43 34V0h30l-4 8H51v6h15l-4 8H51v12Z"/>
+    <path fill="#f13452" d="M58 26h9v8h-9z"/>
+  </g>
+</svg>
