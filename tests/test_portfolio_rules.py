@@ -15,7 +15,12 @@ class PortfolioRules(unittest.TestCase):
         self.assertTrue({"decode-lab", "cyber-workshop"}.issubset(files))
         for name in files:
             base = PUBLIC / "certificates" / name
-            self.assertTrue(base.with_suffix(".png").read_bytes().startswith(b"\x89PNG"))
+            for width, limit in [(480, 40_000), (960, 100_000)]:
+                preview = base.with_name(f"{name}-{width}.webp").read_bytes()
+                self.assertEqual(preview[8:12], b"WEBP")
+                self.assertLess(len(preview), limit)
+            placeholder = ROOT / "src/assets/certificates" / f"{name}.webp"
+            self.assertLess(placeholder.stat().st_size, 1_024)
             self.assertTrue(base.with_suffix(".pdf").read_bytes().startswith(b"%PDF-"))
 
     def test_academic_navigation(self):

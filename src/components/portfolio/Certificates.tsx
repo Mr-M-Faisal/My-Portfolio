@@ -1,9 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
+import workshopPreview from "@/assets/certificates/cyber-workshop.webp?inline";
+import internshipPreview from "@/assets/certificates/decode-lab.webp?inline";
 import { SectionHeading } from "./Reveal";
 
 const certificates = [
   {
     file: "cyber-workshop",
+    preview: workshopPreview,
     title: "Hack the Lab. Then Lock It.",
     type: "Workshop participation",
     date: "2026-12-19",
@@ -13,6 +16,7 @@ const certificates = [
   },
   {
     file: "decode-lab",
+    preview: internshipPreview,
     title: "Cloud Computing (AWS/Azure)",
     type: "Internship completion",
     date: "2026-10-28",
@@ -32,12 +36,17 @@ export function Certificates() {
       <div className="mx-auto max-w-5xl">
         <SectionHeading page eyebrow="04 / Certificates" title="Certificates & training" />
         <div className="grid gap-6 md:grid-cols-2">
-          {certificates.map(({ file, title, type, date, issued, description }) => (
+          {certificates.map(({ file, preview, title, type, date, issued, description }, index) => (
             <article key={file} className="glass-card flex flex-col rounded-3xl p-5 sm:p-7">
               <img
-                className="aspect-[1.41] w-full rounded-xl bg-white object-contain"
-                src={`/certificates/${file}.png`}
-                loading="lazy"
+                className="aspect-[1.41] w-full rounded-xl bg-white bg-cover object-contain"
+                style={{ backgroundImage: `url("${preview}")` }}
+                src={`/certificates/${file}-960.webp`}
+                srcSet={`/certificates/${file}-480.webp 480w, /certificates/${file}-960.webp 960w`}
+                sizes="(min-width: 1072px) 442px, (min-width: 768px) calc(50vw - 94px), (min-width: 640px) calc(100vw - 106px), calc(100vw - 74px)"
+                loading="eager"
+                fetchPriority={index === 0 ? "high" : "auto"}
+                decoding="async"
                 alt=""
               />
               <div className="mt-6 flex flex-wrap justify-between gap-2 font-mono text-xs">
