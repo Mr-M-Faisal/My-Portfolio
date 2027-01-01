@@ -1,24 +1,35 @@
-# Muhammad Faisal | Developer portfolio
+[![Muhammad Faisal — Full-Stack Cloud Developer](public/og-image.png)](https://mfaisal-portfolio.vercel.app/)
 
-[Visit my portfolio on AWS Amplify](https://main.d2k5cz6lsvlz9o.amplifyapp.com/)
+# Muhammad Faisal · Developer portfolio
 
-I'm studying Software Engineering at NUML Faisalabad. I build real-time web applications, test their APIs and work on AWS deployments. This site brings together my projects and practical notes on running them.
+**[Visit the live portfolio](https://mfaisal-portfolio.vercel.app/)** · [Download my CV](https://mfaisal-portfolio.vercel.app/cv-muhammad-faisal.pdf) · [Contact me](https://mfaisal-portfolio.vercel.app/contact)
+
+I'm a software engineering student at NUML Faisalabad, Pakistan. I build real-time web applications and work on their AWS deployments. My projects explore how to tell when a bus location is out of date and how to diagnose a slow API even when its uptime checks pass.
 
 ## Featured projects
 
-- [Smart Safar](https://github.com/Mr-M-Faisal/Smart-Public-Transit-Tracking-System) is our final year project for tracking public buses in Faisalabad. I'm the team's cloud engineer. [Open the transit app](https://main.d1h2a231vh6m10.amplifyapp.com/)
-- [CloudPulse](https://github.com/Mr-M-Faisal/CloudPulse) combines Linux metrics with website and API checks. [Open the public site](https://cloud-pulse-beta.vercel.app/). Dashboard access requires sign-in.
-- [RescueGrid](https://github.com/Mr-M-Faisal/RescueGrid) is an academic simulation for comparing ambulance dispatch decisions using fictional incidents.
+| Project | Engineering focus | Explore |
+| --- | --- | --- |
+| **Smart Safar** | Our final year project tracks buses in Faisalabad. As the team's cloud engineer, I worked on deploying the frontend to AWS Amplify and the Node.js API to Elastic Beanstalk. The app distinguishes live GPS updates from last known positions. | [Demo](https://main.d1h2a231vh6m10.amplifyapp.com/) · [Code](https://github.com/Mr-M-Faisal/Smart-Public-Transit-Tracking-System) |
+| **CloudPulse** | I built a monitoring dashboard that pairs HTTP response times with Linux CPU, memory and network readings. The dashboard requires sign-in. | [Demo](https://cloud-pulse-beta.vercel.app/) · [Code](https://github.com/Mr-M-Faisal/CloudPulse) |
+| **RescueGrid** | An academic simulation lets teams practice ambulance dispatch in Faisalabad, from a fictional incident report to hospital handover. | [Project details](https://mfaisal-portfolio.vercel.app/projects) |
 
-## How the site works
+## Background and research
 
-The homepage highlights featured work. Separate pages cover About, Projects, Certificates, Research and Contact. The About tabs link directly to skills, experience, education and the learning roadmap.
+- [**About me**](https://mfaisal-portfolio.vercel.app/about) covers my technical skills, education and [DevOps learning roadmap](https://mfaisal-portfolio.vercel.app/about?tab=roadmap).
+- [**Experience**](https://mfaisal-portfolio.vercel.app/about?tab=experience) includes my DecodeLabs virtual internship in cloud computing and notes on testing and deploying services.
+- [**Certificates**](https://mfaisal-portfolio.vercel.app/certificates) include the internship completion certificate and my cybersecurity workshop participation certificate.
+- [**Research**](https://mfaisal-portfolio.vercel.app/research) introduces the paper my team is preparing on Smart Safar and real-time bus tracking.
 
-React 19 and TypeScript run on TanStack Start and TanStack Router. Vite builds the site. Tailwind CSS 4, Motion and Lucide provide the visual system. Project details use the existing shadcn/ui dialog built on Radix.
+## How the portfolio works
 
-## Local development
+This repository contains the portfolio website. It uses **React 19**, **TypeScript** and **TanStack Start** for server-rendered pages. TanStack Router handles navigation and gives each About tab a shareable URL. Tailwind CSS 4, Radix UI, Motion and Lucide provide the styling, interactive controls, animations and icons.
 
-Use Node.js 24 and Bun with the committed lockfile.
+Vite and Nitro build the site. Vercel deploys the production site from `main`.
+
+## Run locally
+
+Use Node.js 24 and Bun. The content tests also require Python 3 and use only its standard library.
 
 ```sh
 git clone https://github.com/Mr-M-Faisal/My-Portfolio.git
@@ -27,7 +38,11 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Use the URL printed by Vite. Run the checks and production build from the repository root.
+Open the local URL printed by Vite. No API keys or database setup are required.
+
+### Checks and production preview
+
+Run these commands from the repository root. Build before starting the preview server.
 
 ```sh
 bun run lint
@@ -37,16 +52,21 @@ bun run build
 bun run preview
 ```
 
-The preview command serves the generated Nitro worker and public files on localhost using Bun. The content checks use Python 3 and its standard library. Use `bun run format` to format the repository.
+The preview defaults to [127.0.0.1:4173](http://127.0.0.1:4173/). The Python tests check local assets, route references and project URLs in the source. They do not check whether external sites are online.
 
-## Editing and hosting
+## Update the portfolio
 
-- `src/routes/index.tsx` defines the homepage and structured data. Each page in `src/routes/` uses shared metadata from `src/lib/portfolio-head.ts`.
-- `src/components/portfolio/` contains the section components. Edit the arrays in Projects, Skills, LearningLog and Learning to update the content.
-- `src/components/ui/` contains the shared controls. The card effects and theme live in `src/styles.css`.
-- `public/` contains the portrait, CV, sharing image, icons, sitemap and robots file. Add 16:9 WebP previews under `public/images/projects/`.
-- `vite.config.ts` configures the TanStack Start server entry. Nitro defaults to the Cloudflare module preset for local builds and supports hosting-specific presets. Keep the existing hosting settings and check the server-rendered homepage, assets and CV on a preview before releasing a new revision.
+| To change | Edit |
+| --- | --- |
+| Pages and About tabs | [Route files](src/routes/) and [About tab definitions](src/routes/about.tsx) |
+| Project cards and dialogs | [Projects.tsx](src/components/portfolio/Projects.tsx) and [16:9 WebP previews](public/images/projects/) |
+| Training and credentials | [Certificates.tsx](src/components/portfolio/Certificates.tsx) and [public PDFs and previews](public/certificates/) |
+| Experience and research | [LearningLog.tsx](src/components/portfolio/LearningLog.tsx) and [Research.tsx](src/components/portfolio/Research.tsx) |
+| Theme and navigation | [Global styles](src/styles.css) and [Nav.tsx](src/components/portfolio/Nav.tsx) |
+| Search and social metadata | [Shared metadata](src/lib/portfolio-head.ts), [sitemap](public/sitemap.xml) and [robots.txt](public/robots.txt) |
 
-## Contact
+TanStack Router generates `src/routeTree.gen.ts` from the route files. Edit the routes directly and let the dev server regenerate the tree.
+
+## Get in touch
 
 [Email](mailto:mfaisalking68@gmail.com) · [GitHub](https://github.com/Mr-M-Faisal) · [LinkedIn](https://www.linkedin.com/in/muhammad-faisal-715080338/)
